@@ -5,150 +5,179 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Juego de la Vida - Conway</title>
 		<style>
+			* {
+				box-sizing: border-box;
+			}
+
 			body {
-				margin: 20px;
-				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-				background-color: #f5f5f5;
+				margin: 0;
+				padding: 30px 20px;
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;
+				background: #fafafa;
+				color: #222;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
 			}
 
 			h1 {
-				color: #333;
-				margin-bottom: 20px;
+				margin: 0 0 25px 0;
+				font-size: 22px;
+				font-weight: 500;
+				letter-spacing: -0.5px;
 			}
 
 			#gameContainer {
-				background-color: white;
-				padding: 20px;
-				border-radius: 8px;
-				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-				display: inline-block;
+				max-width: 680px;
+				width: 100%;
 			}
 
 			canvas {
-				border: 2px solid #333;
+				border: 1px solid #ddd;
 				image-rendering: pixelated;
 				display: block;
-				margin-bottom: 15px;
+				margin-bottom: 20px;
+				background: #fff;
 			}
 
 			#controls {
-				margin-top: 15px;
+				margin-bottom: 20px;
 			}
 
 			#patterns {
-				margin-top: 20px;
+				margin-bottom: 20px;
 				padding: 15px;
-				background-color: #f0f8ff;
-				border-radius: 8px;
-				border: 2px solid #4caf50;
+				background: #fff;
+				border: 1px solid #e0e0e0;
 			}
 
 			#patterns h3 {
-				margin: 0 0 10px 0;
-				color: #2e7d32;
-				font-size: 16px;
+				margin: 0 0 12px 0;
+				font-size: 14px;
+				font-weight: 500;
+				text-transform: uppercase;
+				letter-spacing: 0.5px;
 			}
 
 			.pattern-buttons {
 				display: flex;
-				gap: 8px;
-				margin-bottom: 8px;
+				gap: 6px;
+				margin-bottom: 6px;
 				flex-wrap: wrap;
 			}
 
 			.pattern-buttons button {
 				flex: 1;
-				min-width: 120px;
-				padding: 8px 12px;
+				min-width: 115px;
+				padding: 8px 10px;
 				font-size: 13px;
-				background-color: #2196f3;
+				background: #f5f5f5;
+				color: #333;
+				border: 1px solid #d0d0d0;
 			}
 
 			.pattern-buttons button:hover {
-				background-color: #1976d2;
+				background: #e8e8e8;
+				border-color: #999;
 			}
 
 			button {
-				padding: 10px 20px;
-				margin: 5px;
+				padding: 9px 18px;
+				margin: 0 8px 0 0;
 				font-size: 14px;
+				font-family: inherit;
 				cursor: pointer;
-				border: none;
-				border-radius: 5px;
-				background-color: #4caf50;
-				color: white;
-				transition: background-color 0.3s;
+				border: 1px solid #ccc;
+				background: #fff;
+				color: #333;
+				transition: all 0.15s;
 			}
 
 			button:hover {
-				background-color: #45a049;
+				background: #f8f8f8;
+				border-color: #999;
 			}
 
 			button:active {
-				transform: scale(0.98);
+				background: #eee;
 			}
 
 			#info {
-				margin-top: 15px;
-				padding: 10px;
-				background-color: #e8f5e9;
-				border-radius: 5px;
-				font-size: 16px;
-				font-weight: bold;
+				margin-bottom: 20px;
+				padding: 12px;
+				background: #fff;
+				border-left: 3px solid #000;
+				font-size: 14px;
+			}
+
+			#info p {
+				margin: 4px 0;
 			}
 
 			.instructions {
-				margin-top: 20px;
+				max-width: 680px;
+				width: 100%;
 				padding: 15px;
-				background-color: #fff3cd;
-				border-left: 4px solid #ffc107;
-				border-radius: 4px;
+				background: #fff;
+				border: 1px solid #e0e0e0;
+				line-height: 1.6;
+			}
+
+			.instructions h3,
+			.instructions h4 {
+				margin: 15px 0 8px 0;
+				font-size: 14px;
+				font-weight: 500;
 			}
 
 			.instructions h3 {
 				margin-top: 0;
-				color: #856404;
 			}
 
 			.instructions ul {
-				margin: 10px 0;
+				margin: 8px 0;
 				padding-left: 20px;
 			}
 
 			.instructions li {
-				margin: 5px 0;
+				margin: 4px 0;
+				font-size: 14px;
+			}
+
+			.instructions strong {
+				font-weight: 500;
 			}
 		</style>
 	</head>
 	<body>
-		<h1>🎮 Juego de la Vida de Conway</h1>
+		<h1>Juego de la Vida de Conway</h1>
 
 		<div id="gameContainer">
 			<canvas id="life" width="640" height="480"></canvas>
 
 			<div id="controls">
-				<button id="resetBtn">🔄 Reiniciar</button>
-				<button id="clearBtn">🗑️ Limpiar</button>
-				<button id="randomBtn">🎲 Aleatorio</button>
+				<button id="resetBtn">Reiniciar</button>
+				<button id="clearBtn">Limpiar</button>
+				<button id="randomBtn">Aleatorio</button>
 			</div>
 
 			<div id="patterns">
-				<h3>🎨 Patrones Clásicos (Ejercicio 5)</h3>
+				<h3>Patrones Clásicos</h3>
 				<div class="pattern-buttons">
-					<button onclick="createPattern('blinker')">⚡ Blinker</button>
-					<button onclick="createPattern('toad')">🐸 Toad</button>
-					<button onclick="createPattern('beacon')">🔦 Beacon</button>
-					<button onclick="createPattern('glider')">✈️ Glider</button>
+					<button onclick="createPattern('blinker')">Blinker</button>
+					<button onclick="createPattern('toad')">Toad</button>
+					<button onclick="createPattern('beacon')">Beacon</button>
+					<button onclick="createPattern('glider')">Glider</button>
 				</div>
 				<div class="pattern-buttons">
-					<button onclick="createPattern('block')">◼️ Block</button>
-					<button onclick="createPattern('beehive')">🐝 Beehive</button>
-					<button onclick="createPattern('lwss')">🚀 LWSS</button>
-					<button onclick="createPattern('pulsar')">💫 Pulsar</button>
+					<button onclick="createPattern('block')">Block</button>
+					<button onclick="createPattern('beehive')">Beehive</button>
+					<button onclick="createPattern('lwss')">LWSS</button>
+					<button onclick="createPattern('pulsar')">Pulsar</button>
 				</div>
 				<div class="pattern-buttons">
-					<button onclick="createPattern('rpentomino')">🌪️ R-pentomino</button>
-					<button onclick="demoPatterns()">🎭 Demo (Varios)</button>
+					<button onclick="createPattern('rpentomino')">R-pentomino</button>
+					<button onclick="demoPatterns()">Demo</button>
 				</div>
 			</div>
 
@@ -159,7 +188,7 @@
 		</div>
 
 		<div class="instructions">
-			<h3>📖 Instrucciones</h3>
+			<h3>Instrucciones</h3>
 			<ul>
 				<li><strong>Barra espaciadora:</strong> Pausar/Reanudar la simulación</li>
 				<li><strong>Botón Reiniciar:</strong> Nueva población aleatoria</li>
@@ -167,16 +196,16 @@
 				<li><strong>Botón Aleatorio:</strong> Generar población aleatoria sin reiniciar contador</li>
 				<li><strong>Botones de Patrones:</strong> Cargar patrones clásicos del Juego de la Vida</li>
 			</ul>
-			<h4>🎨 Patrones Disponibles:</h4>
+			<h4>Patrones Disponibles</h4>
 			<ul>
 				<li><strong>Blinker:</strong> Oscilador simple (periodo 2) - alterna vertical/horizontal</li>
 				<li><strong>Toad:</strong> Oscilador de 6 células (periodo 2)</li>
 				<li><strong>Beacon:</strong> Dos bloques que oscilan (periodo 2)</li>
 				<li><strong>Glider:</strong> Nave que se mueve en diagonal</li>
 				<li><strong>Pulsar:</strong> Oscilador grande y espectacular (periodo 3)</li>
-				<li><strong>R-pentomino:</strong> ¡Solo 5 células que evolucionan 1103 generaciones!</li>
+				<li><strong>R-pentomino:</strong> Solo 5 células que evolucionan 1103 generaciones</li>
 			</ul>
-			<h4>⚙️ Reglas de Conway:</h4>
+			<h4>Reglas de Conway</h4>
 			<ul>
 				<li>Una célula viva con 2-3 vecinos vivos → sobrevive</li>
 				<li>Una célula viva con menos de 2 vecinos → muere (soledad)</li>
